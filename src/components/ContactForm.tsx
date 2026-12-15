@@ -1,5 +1,13 @@
 "use client";
-import { FC, useState } from "react";
+import { FC, useEffect, useRef, useState } from "react";
+
+// Bots submit almost instantly; people take longer than this to fill the form.
+const MIN_FILL_TIME_MS = 3000;
+
+// Random-string spam ("AcnyWcZllLLvBz...") is one unbroken run of characters.
+// Limited to ASCII so languages written without spaces aren't rejected.
+const isSingleToken = (message: string) =>
+  /^[\x21-\x7e]+$/.test(message.trim());
 
 const ContactForm: FC<{ onSubmit?: () => void }> = ({
   onSubmit = () => {},
@@ -9,6 +17,14 @@ const ContactForm: FC<{ onSubmit?: () => void }> = ({
     email: "",
     message: "",
   });
+  const [error, setError] = useState("");
+  const honeypotRef = useRef<HTMLInputElement>(null);
+  const mountedAt = useRef(0);
+
+  useEffect(() => {
+    mountedAt.current = Date.now();
+  }, []);
+
   const handleChange = (
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
@@ -21,12 +37,30 @@ const ContactForm: FC<{ onSubmit?: () => void }> = ({
   const handleSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
 
+    // Failures show an error instead of being dropped silently, so a real
+    // person who trips a check can just submit again.
+    if (honeypotRef.current?.value) {
+      honeypotRef.current.value = "";
+      setError("Something went wrong. Please submit again.");
+      return;
+    }
+    if (Date.now() - mountedAt.current < MIN_FILL_TIME_MS) {
+      setError("That was quick! Please wait a moment and submit again.");
+      return;
+    }
+    if (isSingleToken(formData.message)) {
+      setError("Please add a little more detail to your message.");
+      return;
+    }
+    setError("");
+
     fetch("https://hooks.zapier.com/hooks/catch/3768568/qwli1q/", {
       method: "POST",
       headers: {
         "Content-Type": "application/x-www-form-urlencoded; charset=UTF-8",
       },
-      body: JSON.stringify(formData),
+      // form_check lets a Zapier filter reject posts sent directly to the webhook.
+      body: JSON.stringify({ ...formData, form_check: "passed" }),
     }).then(() => {
       setFormData({
         name: "",
@@ -85,6 +119,26 @@ const ContactForm: FC<{ onSubmit?: () => void }> = ({
           required
         />
       </div>
+
+      {/* Honeypot: hidden from people, filled in by bots. */}
+      <div className="absolute -left-[9999px]" aria-hidden="true">
+        <label>
+          Leave this field blank
+          <input
+            ref={honeypotRef}
+            type="text"
+            name="contact_reference"
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </label>
+      </div>
+
+      {error && (
+        <p role="alert" className="mb-2 text-sm text-red-400">
+          {error}
+        </p>
+      )}
 
       <button
         type="submit"
