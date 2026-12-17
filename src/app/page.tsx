@@ -1,141 +1,84 @@
-import CardWithIcon from "@/components/CardWithIcon";
-import ContactModal from "@/components/ContactModal";
-import PageHeader from "@/components/PageHeader";
-import {
-  faArrowTrendUp,
-  faLaptop,
-  faLink,
-  faSackDollar,
-  faStopwatch,
-  faUserAstronaut,
-} from "@fortawesome/free-solid-svg-icons";
-import { FontAwesomeIcon } from "@fortawesome/react-fontawesome";
+import Link from "next/link";
 import { Metadata } from "next";
+import AtticfileShot from "@/components/AtticfileShot";
+import Process from "@/components/Process";
+import ServiceList from "@/components/ServiceList";
+import UnitTimeline from "@/components/UnitTimeline";
 
 export const metadata: Metadata = {
-  title: "CodeVoss | Software Solutions",
-  description: "Your partner in software development.",
+  title: "CodeVoss | Custom Web Applications, Websites and APIs",
+  description:
+    "CodeVoss is a small software studio that designs, builds and hosts web applications, websites and APIs, including products of its own.",
 };
 
-const HomePage = () => {
-  return (
-    <>
-      <PageHeader>
-        <span className="uppercase tracking-wide text-white mb-2 md:mb-5">
-          From Concept
-        </span>
-        <span className="uppercase tracking-wide text-primary mb-1 md:mb-3">
-          to Code
-        </span>
-        <ContactModal>
-          <div className="text-base md:text-lg text-white font-normal border border-white rounded px-2 md:px-3 py-1 md:py-2 mt-3">
-            Get in Touch
-          </div>
-        </ContactModal>
-      </PageHeader>
-      <section className="container content">
-        <h2>Our Services</h2>
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div className="card order-1 flex justify-between items-center">
-            <h3 className="mb-0">Websites</h3>
-            <a href="/services/websites" className="btn btn-primary btn-sm">
-              Learn More
-            </a>
-          </div>
-          <div className="card order-2">
-            <p>
-              Unlock your digital potential with our expert web development
-              services. From captivating designs to seamless functionality, we
-              specialize in creating tailored websites that elevate your online
-              presence. Harness the power of user-friendly interfaces and
-              responsive designs to engage your audience and drive growth.
-            </p>
-          </div>
-          <div className="card order-3 lg:order-1 flex justify-between items-center">
-            <h3 className="mb-0">Software</h3>
-            <a href="/services/apis" className="btn btn-primary btn-sm">
-              Learn More
-            </a>
-          </div>
-          <div className="card order-4">
-            <p>
-              Elevate your business with our bespoke software development
-              solutions. Whether you need custom applications, robust APIs, or
-              scalable software systems, we blend cutting-edge technology with
-              innovative solutions to meet your unique needs. Transform ideas
-              into reality and streamline operations with our expert team of
-              developers and engineers.
-            </p>
-          </div>
-          <div className="card order-5 lg:order-1 flex justify-between items-center">
-            <h3 className="mb-0">Consultation</h3>
-            <a href="/services" className="btn btn-primary btn-sm">
-              Learn More
-            </a>
-          </div>
-          <div className="card order-6">
-            <p>
-              Discover how our tailored consultation services can transform your
-              operations. We will work with you to assess your needs, identify
-              opportunities for improvement, and develop customized strategies
-              to drive success and efficiency across your business.
-            </p>
-          </div>
-          {/* <div className="grid md:grid-cols-3 gap-4">
-            <div className="card md:col-span-1">
-              <h3 className="">Copywriting</h3>
-            </div>
-            <div className="card md:col-span-2">
-              <p>
-                Custom content is king in the age of the search engine. Increase
-                traffic and engagement with custom copywriting services that not
-                only optimize your online presence but also resonate with your
-                audience, driving conversions and enhancing brand authority.
+const HomePage = () => (
+  <>
+    <section className="wrap pb-16 pt-12 lg:pb-24 lg:pt-20">
+      <h1 className="max-w-4xl">
+        From concept to code, and the years after launch
+      </h1>
+      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
+        CodeVoss is a small software studio. We design, build and host web
+        applications for businesses that have outgrown spreadsheets and
+        off-the-shelf tools, and we run products of our own.
+      </p>
+      <div className="mt-8 flex flex-wrap items-center gap-x-8 gap-y-4">
+        <a href="#contact" className="btn">
+          Start a project
+        </a>
+        <Link href="/work" className="link">
+          See our work
+        </Link>
+      </div>
+    </section>
+
+    <section className="border-y border-line bg-dark-light">
+      <div className="wrap band space-y-20 lg:space-y-28">
+        <div>
+          <AtticfileShot />
+          <div className="mt-8 grid gap-4 md:grid-cols-2 md:gap-12">
+            <h2>Atticfile keeps the record of a home</h2>
+            <div>
+              <p className="text-lg leading-relaxed text-muted">
+                Our product for homeowners and small landlords. It tracks the
+                systems in a house, files their paperwork and emails a reminder
+                when upkeep is due.
               </p>
-              <a href="/services" className="btn btn-primary btn-sm">
-                Learn More
+              <a
+                href="https://atticfile.com"
+                className="link mt-5 inline-block"
+              >
+                Visit atticfile.com
               </a>
             </div>
-          </div> */}
+          </div>
         </div>
-      </section>
-      <section className="container content">
-        <h2>Why Choose Us for Your Business</h2>
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-4">
-          <CardWithIcon title="Increased Efficiency" icon={faStopwatch}>
-            Automate repetitive tasks to focus on strategic activities.
-          </CardWithIcon>
-          <CardWithIcon title="Scalable Solutions" icon={faArrowTrendUp}>
-            Our eCommerce and API solutions are designed to grow with your
-            business, adapting to increasing demands and evolving requirements.
-          </CardWithIcon>
-          <CardWithIcon title="Seamless Integration" icon={faLink}>
-            Benefit from our expertise in integrating various systems and
-            platforms, including custom APIs and CRM systems, to ensure smooth
-            data flow and enhanced functionality.
-          </CardWithIcon>
 
-          <CardWithIcon
-            title=" Optimized User Experience"
-            icon={faUserAstronaut}
-          >
-            With our customized eCommerce solutions, including platforms like
-            WordPress and Shopify, you can provide an engaging and efficient
-            shopping experience for your customers.
-          </CardWithIcon>
-          <CardWithIcon title="Cost Savings" icon={faSackDollar}>
-            Reduce operational costs and improve ROI by automating processes and
-            optimizing your technology stack for efficiency.
-          </CardWithIcon>
-          <CardWithIcon title="Custom Solutions" icon={faLaptop}>
-            Receive tailored solutions that align with your unique business
-            needs, whether it&apos;s developing secure APIs, automating
-            processes, or creating high-performance eCommerce sites.
-          </CardWithIcon>
+        <div className="grid items-center gap-10 lg:grid-cols-2 lg:gap-16">
+          <div>
+            <h2>A platform for running self-storage facilities</h2>
+            <p className="mt-5 text-lg leading-relaxed text-muted">
+              Rentals, billing, late fees and a tenant portal for storage
+              operators. The rules that matter most, like never renting one unit
+              twice, are enforced by the database itself. It&apos;s in private
+              development.
+            </p>
+            <Link href="/work#storage" className="link mt-5 inline-block">
+              How it&apos;s built
+            </Link>
+          </div>
+          <UnitTimeline />
         </div>
-      </section>
-    </>
-  );
-};
+      </div>
+    </section>
+
+    <section className="wrap band pb-0 lg:pb-0">
+      <h2 className="mb-10">What we can build for you</h2>
+      <ServiceList />
+    </section>
+
+    <Process />
+  </>
+);
 
 export default HomePage;

@@ -61,3 +61,5 @@ terraform.rc
 # SEO files
 public/robots.txt
 public/sitemap*
+
+.idea/

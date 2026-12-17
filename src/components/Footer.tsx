@@ -1,38 +1,59 @@
 import Link from "next/link";
 import Logo from "./Logo";
-import ContactModal from "./ContactModal";
-import ContactFormInline from "./ContactFormInline";
+import ContactForm from "./ContactForm";
+import { services } from "@/lib/services";
 
-const Footer = () => {
-  return (
-    <footer>
-      <ContactFormInline />
-      <div className="flex justify-between container py-9">
+const Footer = () => (
+  <footer>
+    <section id="contact" className="bg-primary text-black">
+      <div className="wrap band grid gap-10 lg:grid-cols-2 lg:gap-20">
         <div>
-          <Logo />
-          <span>CodeVoss Software Solutions</span>
-          <ContactModal>
-            <div className="block text-xs md:text-lg text-center text-white font-normal border rounded px-2 md:px-3 py-1 mt-4">
-              Get in Touch
-            </div>
-          </ContactModal>
+          <h2 className="lg:text-5xl">Tell us what you&apos;re working on</h2>
+          <p className="mt-5 max-w-md text-lg leading-relaxed">
+            A few sentences is plenty: what you do, what&apos;s slowing you
+            down, and any dates that matter. We&apos;ll reply by email.
+          </p>
         </div>
-        <ul className="text-right">
+        <div className="rounded-lg bg-dark-light p-6 text-white sm:p-8">
+          <ContactForm />
+        </div>
+      </div>
+    </section>
+    <div className="wrap flex flex-col justify-between gap-10 py-12 sm:flex-row">
+      <div>
+        <Logo />
+        <p className="mt-3 text-muted">CodeVoss LLC</p>
+      </div>
+      <nav aria-label="Footer" className="flex gap-12 sm:gap-20">
+        <ul className="space-y-2">
           <li>
-            <span className="font-bold pt-1 pb-2 mb text-primary">
-              Navigation
-            </span>
+            <Link href="/work" className="hover:text-primary">
+              Work
+            </Link>
           </li>
-          <li className="text-sm py-1">
-            <Link href="/services">Services</Link>
+          <li>
+            <Link href="/services" className="hover:text-primary">
+              Services
+            </Link>
           </li>
-          <li className="text-sm py-1">
-            <Link href="/about">About Us</Link>
+          <li>
+            <Link href="/about" className="hover:text-primary">
+              About
+            </Link>
           </li>
         </ul>
-      </div>
-    </footer>
-  );
-};
+        <ul className="space-y-2 text-muted">
+          {services.map(({ slug, name }) => (
+            <li key={slug}>
+              <Link href={`/services/${slug}`} className="hover:text-primary">
+                {name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+  </footer>
+);
 
 export default Footer;
