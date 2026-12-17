@@ -3,35 +3,32 @@ import { GoogleAnalytics } from "@next/third-parties/google";
 import "./globals.css";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
+import JsonLd from "@/components/JsonLd";
+import { siteSchema } from "@/lib/schema";
 import { Metadata } from "next/types";
 
 const archivo = Archivo({ subsets: ["latin"], axes: ["wdth"] });
-
-const schema = [
-  {
-    "@context": "https://schema.org/",
-    "@type": "Organization",
-    url: "https://codevoss.com/",
-    logo: "https://codevoss.com/logo.png",
-    name: "CodeVoss LLC",
-    email: "cavossman@gmail.com",
-    description: "A small software studio that designs, builds and hosts web applications.",
-  },
-  {
-    "@context": "https://schema.org/",
-    "@type": "WebSite",
-    name: "CodeVoss LLC",
-    url: "https://codevoss.com/",
-    description: "Custom web applications, websites and APIs.",
-    inLanguage: "en-US",
-  },
-];
 
 export const metadata: Metadata = {
   metadataBase: new URL(`https://codevoss.com`),
   alternates: {
     canonical: "./",
   },
+  openGraph: {
+    type: "website",
+    siteName: "CodeVoss",
+    locale: "en_US",
+    url: "./",
+    images: [
+      {
+        url: "/images/og.png",
+        width: 1200,
+        height: 630,
+        alt: "CodeVoss: From concept to code, and the years after launch",
+      },
+    ],
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export default function RootLayout({
@@ -45,13 +42,7 @@ export default function RootLayout({
         <Header />
         <main>{children}</main>
         <Footer />
-        {schema.map((obj, i) => (
-          <script
-            key={i}
-            type="application/ld+json"
-            dangerouslySetInnerHTML={{ __html: JSON.stringify(obj) }}
-          />
-        ))}
+        <JsonLd data={siteSchema} />
       </body>
       <GoogleAnalytics gaId="G-68PG63X3CD" />
     </html>

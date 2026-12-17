@@ -1,9 +1,18 @@
 import Link from "next/link";
+import JsonLd from "./JsonLd";
+import { serviceSchema } from "@/lib/schema";
 import { Service, services } from "@/lib/services";
 
 const ServicePage = ({ service }: { service: Service }) => (
   <>
+    <JsonLd data={serviceSchema(service)} />
     <section className="wrap pb-16 pt-12 lg:pb-24 lg:pt-20">
+      <nav aria-label="Breadcrumb" className="mb-5 text-muted">
+        <Link href="/services" className="hover:text-primary">
+          Services
+        </Link>{" "}
+        / <span aria-current="page">{service.name}</span>
+      </nav>
       <h1 className="max-w-4xl">{service.heading}</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
         {service.intro}

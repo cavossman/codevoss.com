@@ -1,6 +1,8 @@
 import { Metadata } from "next";
 import AtticfileShot from "@/components/AtticfileShot";
+import JsonLd from "@/components/JsonLd";
 import UnitTimeline from "@/components/UnitTimeline";
+import { atticfileSchema } from "@/lib/schema";
 
 export const metadata: Metadata = {
   title: "Our Work | CodeVoss",
@@ -59,6 +61,7 @@ const Details = ({ items }: { items: { title: string; body: string }[] }) => (
 
 const WorkPage = () => (
   <>
+    <JsonLd data={atticfileSchema} />
     <section className="wrap pb-16 pt-12 lg:pb-20 lg:pt-20">
       <h1 className="max-w-4xl">Products we design, build and run</h1>
       <p className="mt-6 max-w-2xl text-lg leading-relaxed text-muted">
